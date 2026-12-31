@@ -1,0 +1,23 @@
+name: Daily 3-day reminder
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Send a test email now
+        type: boolean
+        default: true
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Codeforces activity and send 3-day nudges
+        run: python scripts/remind.py
+        env:
+          GROWIT_EMAIL: ${{ secrets.GROWIT_EMAIL }}
+          GROWIT_APP_PASSWORD: ${{ secrets.GROWIT_APP_PASSWORD }}
+          CF_HANDLE: ${{ secrets.CF_HANDLE }}
+          STUDENT_EMAIL: ${{ secrets.STUDENT_EMAIL }}
+          TEST: ${{ inputs.test }}
