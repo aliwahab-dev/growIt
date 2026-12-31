@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F6">
+  <title>growIT — Deliberate Coding Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Scroll-reactive luxury header -->
+  <header id="topbar" class="topbar" hidden>
+    <div class="topbar__inner">
+      <div class="topbar__left">
+        <button type="button" class="icon-btn" data-toggle-sidebar aria-label="Toggle navigation menu" aria-expanded="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#today" class="brand" data-nav="today" aria-label="growIT home">
+          <svg class="brand__monogram" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M14 21V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 14.5C14 10.6 17 8.5 20.2 8.5C20.2 11.9 17.7 14.5 14 14.5Z" fill="currentColor"/>
+            <path d="M14 16.5C14 13.5 11.5 11.4 8.4 11.4C8.4 14.2 10.7 16.5 14 16.5Z" fill="#9A7B4F"/>
+          </svg>
+          <span class="brand__wordmark">grow<span>IT</span></span>
+        </a>
+        <span class="topbar__divider" aria-hidden="true"></span>
+        <span id="currentSectionLabel" class="topbar__section-name">Today</span>
+      </div>
+
+      <div class="topbar__right">
+        <div id="userBadge" class="topbar__badge"></div>
+        <button type="button" class="btn-subtle" data-retry title="Sync Codeforces submissions">
+          <svg class="spin-target" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span class="hide-sm">Sync</span>
+        </button>
+        <button type="button" class="btn-outline" data-edit>Modify Goal</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch color theme" title="Switch light or midnight mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+
+  <!-- Formal application frame: Gemini-inspired collapsible sidebar + dedicated section viewport -->
+  <div id="appFrame" class="app-frame" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Workspace sections">
+      <div class="sidebar__inner">
+        <p class="sidebar__label">Workspace</p>
+        <nav class="sidebar__nav">
+          <button type="button" class="nav-item" data-nav="today" aria-current="page">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+            <span>Today’s Mission</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="progress">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Progress &amp; Deadline</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="activity">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Streak &amp; Activity</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="mastery">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span>Mastery &amp; Rating</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="insights">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>Coach &amp; Insights</span>
+          </button>
+        </nav>
+
+        <div class="sidebar__footer" id="sidebarFooter"></div>
+      </div>
+    </aside>
+
+    <main id="workspaceView" class="workspace-main" tabindex="-1"></main>
+  </div>
+
+  <!-- Dedicated first-open Sign-In view (shown when signed out) -->
+  <main id="authView" class="auth-shell"></main>
+
+  <div id="note" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="floatingTooltip" class="floating-tooltip" role="tooltip" hidden></div>
+
+  <!-- Modify Goal Modal -->
+  <dialog id="dialog" class="modal" aria-labelledby="dialogTitle">
+    <form id="goalForm" class="modal__form" method="dialog">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow">Preferences</p>
+          <h2 id="dialogTitle">Modify your goal</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="Close settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Codeforces handle</span>
+            <input name="handle" type="text" required autocomplete="off" spellcheck="false" placeholder="Your Codeforces handle">
+          </label>
+          <label class="field">
+            <span class="field__label">Student email (3-day reminder)</span>
+            <input name="email" type="email" required placeholder="you@university.edu">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Goal title</span>
+          <input name="title" type="text" required maxlength="60" placeholder="e.g. Semester Algorithms Track">
+        </label>
+
+        <div class="field-row field-row--three">
+          <label class="field">
+            <span class="field__label">Total problems</span>
+            <input name="target" type="number" min="5" max="2000" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Start date</span>
+            <input name="start" type="date" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Deadline</span>
+            <input name="end" type="date" required>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Why this goal matters (optional)</span>
+          <textarea name="why" rows="3" placeholder="Write a personal note to remind yourself why consistency matters."></textarea>
+        </label>
+
+        <p class="modal__hint">
+          Inactivity nudges are sent from <span class="mono">growit.responses@gmail.com</span> if 3 days pass without a solved problem.
+        </p>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" id="signOutBtn" class="btn-danger-text">Sign out</button>
+        <div class="modal__footer-actions">
+          <button type="button" class="btn-outline" data-close>Cancel</button>
+          <button type="submit" class="btn-primary">Save changes</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
